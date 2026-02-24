@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  launchd plist per avviare automaticamente il monitor PDF-to-Word.
+
+  INSTALLAZIONE:
+    1. Sostituisci NOME_UTENTE con il tuo nome utente macOS (es. mario).
+    2. Sostituisci PERCORSO_VENV con il percorso al tuo virtualenv
+       (es. /Users/mario/pdf-to-word/venv).
+    3. Sostituisci PERCORSO_SCRIPT con il percorso allo script
+       (es. /Users/mario/pdf-to-word/pdf_to_word.py).
+    4. Copia questo file in ~/Library/LaunchAgents/.
+    5. Carica l'agente con:
+         launchctl load ~/Library/LaunchAgents/com.user.pdf-to-word.plist
+-->
+<plist version="1.0">
+<dict>
+
+    <!-- Identificatore univoco del job -->
+    <key>Label</key>
+    <string>com.user.pdf-to-word</string>
+
+    <!-- Comando da eseguire: interprete Python del venv + script -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/NOME_UTENTE/pdf-to-word/venv/bin/python3</string>
+        <string>/Users/NOME_UTENTE/pdf-to-word/pdf_to_word.py</string>
+    </array>
+
+    <!-- Avvia automaticamente al login dell'utente -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- Riavvia il processo se termina inaspettatamente -->
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- Directory di lavoro -->
+    <key>WorkingDirectory</key>
+    <string>/Users/NOME_UTENTE/pdf-to-word</string>
+
+    <!-- File di log standard output -->
+    <key>StandardOutPath</key>
+    <string>/Users/NOME_UTENTE/Library/Logs/pdf_to_word_stdout.log</string>
+
+    <!-- File di log standard error -->
+    <key>StandardErrorPath</key>
+    <string>/Users/NOME_UTENTE/Library/Logs/pdf_to_word_stderr.log</string>
+
+    <!-- Variabili d'ambiente (aggiunge /usr/local/bin per Homebrew) -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+
+</dict>
+</plist>

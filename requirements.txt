@@ -1,0 +1,8 @@
+# Dipendenze per pdf-to-word
+# Testato con Python 3.11+
+
+# Monitoraggio del filesystem
+watchdog>=4.0.0
+
+# Conversione PDF -> DOCX
+pdf2docx>=0.5.8
